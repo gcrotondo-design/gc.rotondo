@@ -14,16 +14,21 @@
       <div class="shell header-inner">
         <a class="brand" href="../index.html">
           <img src="../logo_gio.png" alt="">
-          <span>G. C. ROTONDO <span class="brand-secondary">/ PORTFOLIO</span></span></a>
-        <nav class="nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a>
+          <span>G. C. ROTONDO <span class="brand-secondary">/ PORTFOLIO</span></span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="../index.html">Inicio</a>
           <a href="../proyectos.html">Proyectos</a><a href="../sobre-mi.html">Sobre mí</a>
-          <a href="../contacto.html">Contacto</a><button class="theme-toggle" type="button" aria-pressed="false">◒ <span>Mañana crema</span></button></nav></div>
+          <a href="../contacto.html">Contacto</a><button class="theme-toggle" type="button" aria-pressed="false">◒ <span>Mañana crema</span></button>
+        </nav>
+      </div>
     </header>
     <main>
       <p class="micro">Proyecto 02 · Relato</p>
       <h1>Cuento corto</h1>
       <div class="intro">
-        <p>Contenido en preparación.</p></div>
+        <p>Contenido en preparación.</p>
+      </div>
       <a class="back" href="../proyectos.html">← Volver a proyectos</a>
     </main>
     <script>(()=>{const k='gcrotondo-theme',b=document.body,t=document.querySelector('.theme-toggle'),l=t.querySelector('span');function set(s){b.classList.toggle('sunset-mode',s);t.setAttribute('aria-pressed',String(s));t.setAttribute('aria-label',s?'Cambiar a la paleta de mañana':'Cambiar a la paleta de atardecer');l.textContent=s?'Tarde cobriza':'Mañana crema'}set(localStorage.getItem(k)==='sunset');t.addEventListener('click',()=>{const s=!b.classList.contains('sunset-mode');localStorage.setItem(k,s?'sunset':'morning');set(s)})})();</script>
