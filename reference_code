@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carmen Atlas — Cartografía Literaria</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. WARM ARTISANAL PAPER & COHESIVE BROWN LANDSCAPE PALETTES
+       ========================================================================= */
+    :root {
+      /* Default: "Mañana crema" (Warm artisanal cream #F6F1E7 + cohesive illustrated browns) */
+      --sky-top: #F6F1E7;
+      --sky-mid: #EFE3D0;
+      --sky-bot: #E5D3B8;
+
+      --sun-core: #FFF9EE;
+      --sun-glow: rgba(204, 146, 86, 0.34);
+      --cloud-fill: rgba(255, 250, 242, 0.8);
+      --cloud-shadow: rgba(188, 158, 126, 0.42);
+
+      /* Far ridge 1: Soft café-au-lait & warm sand brown */
+      --m1-light: #DFC3A5;
+      --m1-mid: #C7A482;
+      --m1-shadow: #A27E5E;
+      --m1-ink: rgba(94, 68, 46, 0.36);
+
+      /* Far ridge 2: Warm camel & roasted hazelnut brown */
+      --m2-light: #D4AE87;
+      --m2-mid: #B38860;
+      --m2-shadow: #8B6442;
+      --m2-ink: rgba(79, 53, 32, 0.38);
+
+      /* Mid ridge 3: Cinnamon & toasted caramel brown */
+      --m3-light: #C8966B;
+      --m3-mid: #A36E46;
+      --m3-shadow: #7A4D2D;
+      --m3-ink: rgba(68, 40, 21, 0.42);
+
+      /* Mid-front ridge 4: Deep sienna & chestnut brown */
+      --m4-light: #B37B54;
+      --m4-mid: #8C5837;
+      --m4-shadow: #633B22;
+      --m4-ink: rgba(54, 30, 15, 0.46);
+
+      /* Foreground ridge 5: Rich umber & dark espresso-cocoa brown */
+      --m5-light: #96613F;
+      --m5-mid: #6E4228;
+      --m5-shadow: #492917;
+      --m5-ink: rgba(38, 20, 10, 0.52);
+
+      --pine-light: #7A4C2F;
+      --pine-dark: #452614;
+
+      --fg-light: #875536;
+      --fg-dark: #3B1F10;
+
+      --mist-color: rgba(246, 241, 231, 0.36);
+      --ink-primary: #241E1A;
+      --ink-secondary: #62554B;
+      --ink-muted: #8B7B6E;
+      --accent: #9E532B;
+      --accent-soft: rgba(158, 83, 43, 0.13);
+      --glass-bg: rgba(250, 246, 238, 0.84);
+      --glass-border: rgba(36, 30, 26, 0.12);
+      --drawer-bg: #FAF6EE;
+      --card-bg: #F2EAE0;
+    }
+
+    body.sunset-mode {
+      /* Alternate: "Tarde cobriza" (Warm amber-apricot sky + deep copper-umber browns) */
+      --sky-top: #F2D7B6;
+      --sky-mid: #E6B58A;
+      --sky-bot: #D59469;
+
+      --sun-core: #FFF2D6;
+      --sun-glow: rgba(214, 118, 56, 0.38);
+      --cloud-fill: rgba(255, 240, 222, 0.72);
+      --cloud-shadow: rgba(176, 114, 76, 0.42);
+
+      --m1-light: #CFA07E;
+      --m1-mid: #B07C5B;
+      --m1-shadow: #88593D;
+      --m1-ink: rgba(78, 45, 27, 0.38);
+
+      --m2-light: #C28962;
+      --m2-mid: #9E6643;
+      --m2-shadow: #76472B;
+      --m2-ink: rgba(68, 37, 20, 0.42);
+
+      --m3-light: #B3744C;
+      --m3-mid: #8A5130;
+      --m3-shadow: #63361D;
+      --m3-ink: rgba(58, 29, 14, 0.45);
+
+      --m4-light: #9B5E3A;
+      --m4-mid: #734023;
+      --m4-shadow: #4E2914;
+      --m4-ink: rgba(46, 22, 10, 0.48);
+
+      --m5-light: #7D4729;
+      --m5-mid: #572D17;
+      --m5-shadow: #381B0C;
+      --m5-ink: rgba(32, 15, 7, 0.54);
+
+      --pine-light: #69381E;
+      --pine-dark: #381B0C;
+
+      --fg-light: #6E3C21;
+      --fg-dark: #2E1508;
+
+      --mist-color: rgba(246, 221, 193, 0.28);
+      --ink-primary: #211812;
+      --ink-secondary: #5A4639;
+      --ink-muted: #826958;
+      --accent: #A8491E;
+      --accent-soft: rgba(168, 73, 30, 0.14);
+      --glass-bg: rgba(250, 241, 229, 0.85);
+      --glass-border: rgba(33, 24, 18, 0.13);
+      --drawer-bg: #FBF5EC;
+      --card-bg: #F1E5D6;
+    }
