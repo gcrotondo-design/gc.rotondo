@@ -1,5 +1,126 @@
-<!-- ... existing code ... -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f6f1e7">
+    <meta name="description" content="G. C. Rotondo — Portfolio literario">
+    <title>G. C. Rotondo — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --sky-top: #f6f1e7;
+        --sky-mid: #efe3d0;
+        --sky-bot: #e5d3b8;
+        --sun-core: #fff9ee;
+        --sun-glow: rgba(204, 146, 86, .34);
+        --cloud-fill: rgba(255, 250, 242, .8);
+        --cloud-shadow: rgba(188, 158, 126, .42);
+        --m1-light: #dfc3a5;
+        --m1-mid: #c7a482;
+        --m1-shadow: #a27e5e;
+        --m2-light: #d4ae87;
+        --m2-mid: #b38860;
+        --m2-shadow: #8b6442;
+        --m3-light: #c8966b;
+        --m3-mid: #a36e46;
+        --m3-shadow: #7a4d2d;
+        --m4-light: #b37b54;
+        --m4-mid: #8c5837;
+        --m4-shadow: #633b22;
+        --pine: #452614;
+        --ink: #241e1a;
+        --muted: #62554b;
+        --accent: #9e532b;
+        --glass: rgba(250, 246, 238, .94);
+        --line: rgba(36, 30, 26, .14);
+        --header-h: 74px;
+      }
+
+      body.sunset-mode {
+        --sky-top: #f2d7b6;
+        --sky-mid: #e6b58a;
+        --sky-bot: #d59469;
+        --sun-core: #fff2d6;
+        --sun-glow: rgba(214, 118, 56, .38);
+        --cloud-fill: rgba(255, 240, 222, .72);
+        --cloud-shadow: rgba(176, 114, 76, .42);
+        --m1-light: #cfa07e;
+        --m1-mid: #b07c5b;
+        --m1-shadow: #88593d;
+        --m2-light: #c28962;
+        --m2-mid: #9e6643;
+        --m2-shadow: #76472b;
+        --m3-light: #b3744c;
+        --m3-mid: #8a5130;
+        --m3-shadow: #63361d;
+        --m4-light: #9b5e3a;
+        --m4-mid: #734023;
+        --m4-shadow: #4e2914;
+        --pine: #381b0c;
+        --ink: #211812;
+        --muted: #5a4639;
+        --accent: #a8491e;
+        --glass: rgba(250, 241, 229, .95);
+        --line: rgba(33, 24, 18, .15);
+      }
+
+      * { box-sizing: border-box; }
+      html { height: 100%; scroll-behavior: smooth; }
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--sky-top);
+        color: var(--ink);
+        font-family: 'DM Sans', sans-serif;
+        transition: background .3s, color .3s;
+      }
+      a { color: inherit; }
+
+      .shell { width: min(1120px, calc(100% - 40px)); margin: auto; }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 30;
+        height: var(--header-h);
+        background: var(--glass);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--sky-mid);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
       .brand-secondary { color: var(--muted); font-weight: 400; }
+
       .header-actions {
         display: flex;
         align-items: center;
@@ -15,6 +136,7 @@
       }
       .nav a { text-decoration: none; }
       .nav a:hover, .nav a:focus-visible, .nav a[aria-current=page] { color: var(--ink); }
+
       .theme-toggle {
         border: 1px solid var(--line);
         border-radius: 999px;
@@ -39,7 +161,93 @@
       }
 
       main { padding-top: var(--header-h); }
-<!-- ... existing code ... -->
+
+      .landscape {
+        position: relative;
+        height: calc(100svh - var(--header-h));
+        min-height: 500px;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(var(--sky-top), var(--sky-mid) 60%, var(--sky-bot));
+      }
+      .landscape-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .sky-fill { fill: url(#sky-gradient); }
+      .ridge-1 { fill: url(#ridge1); }
+      .ridge-2 { fill: url(#ridge2); }
+      .ridge-3 { fill: url(#ridge3); }
+      .ridge-4 { fill: url(#ridge4); }
+      .sun-core { fill: var(--sun-core); }
+      .sun-halo { fill: var(--sun-glow); filter: url(#sun-blur); }
+      .cloud-body { fill: var(--cloud-fill); }
+      .cloud-shadow { fill: var(--cloud-shadow); }
+      .snow-light { fill: #fff5e5; opacity: .78; }
+      .facet-light { fill: #fff0d9; opacity: .22; }
+      .pine { fill: var(--pine); }
+
+      .clouds {
+        animation: drift 44s ease-in-out infinite alternate;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .cloud {
+        transform-box: fill-box;
+        transform-origin: center;
+        scale: .76;
+      }
+      .mountain-layer {
+        transition: transform .35s ease;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .sky-copy {
+        position: absolute;
+        z-index: 8;
+        top: clamp(24px, 5vh, 52px);
+        left: 50%;
+        width: min(1120px, calc(100% - 40px));
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      .sky-copy h1 {
+        margin: 0 0 9px;
+        font-size: clamp(46px, 7vw, 78px);
+        line-height: .98;
+        letter-spacing: -.06em;
+      }
+      .sky-copy h1 em { color: var(--accent); font-style: normal; }
+      .intro {
+        max-width: 570px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(13px, 1.35vw, 15px);
+        line-height: 1.65;
+      }
+      .edition {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .edition b { padding-inline: 7px; color: var(--accent); }
+
       .peak {
         position: absolute;
         z-index: 9;
@@ -89,11 +297,11 @@
         outline-offset: 5px;
       }
 
-      /* Posiciones exactas sobre los cuatro picos centrados del paisaje original */
-      .p1 { left: 26.8%; top: 53.3%; }
-      .p2 { left: 42.3%; top: 57.6%; }
-      .p3 { left: 57.7%; top: 61.8%; }
-      .p4 { left: 73.2%; top: 66.1%; }
+      /* Posición inicial centrada sobre los cuatro picos antes de calcular escala */
+      .p1 { left: 26.8%; top: 42.1%; }
+      .p2 { left: 42.3%; top: 53.3%; }
+      .p3 { left: 57.7%; top: 56.6%; }
+      .p4 { left: 73.2%; top: 60.8%; }
 
       @keyframes drift {
         to { transform: translateX(.5%); }
@@ -103,7 +311,7 @@
         :root { --header-h: 66px; }
         .shell { width: calc(100% - 24px); }
         .brand { font-size: 11px; gap: 7px; }
-        .brand img { width: 31px; height: 31px; }
+        .brand-mark { width: 30px; height: 30px; font-size: 10px; }
         .brand-secondary { display: none; }
         .header-actions { gap: 8px; }
         .menu-toggle { display: inline-flex; align-items: center; gap: 5px; }
@@ -137,15 +345,26 @@
         .shell { width: calc(100% - 16px); }
         .theme-toggle { padding: 6px 8px; font-size: 9px; }
         .menu-toggle { padding: 6px 9px; font-size: 10px; }
-        .brand img { width: 27px; height: 27px; }
+        .brand-mark { width: 27px; height: 27px; font-size: 9px; }
         .sky-copy { width: calc(100% - 28px); }
         .peak-label { max-width: 82px; font-size: 7.5px; }
       }
-<!-- ... existing code ... -->
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href="index.html" aria-label="G. C. Rotondo, inicio">
-          <img src="logo_gio.png" alt="">
+          <span class="brand-mark" aria-hidden="true">GR</span>
           <span>G. C. ROTONDO <span class="brand-secondary">/ PORTFOLIO</span></span>
         </a>
         <div class="header-actions">
@@ -227,45 +446,45 @@
 
           <!-- Nivel 1 (cumbre 01 centrada en x=386, y=320) -->
           <g class="mountain-layer" data-depth="1" data-spread="3">
-            <path class="ridge-1" d="M-200 560 0 475 126 366 220 416 386 235 530 434 640 320 743 419 893 254 1041 432 1188 295 1334 425 1440 340 1640 480V1200H-200Z"/>
-            <path class="snow-light" d="m386 235 48 67-46-27-35 34 33-74Zm507 19 49 67-46-27-34 34 31-74Zm295 41 50 66-47-28-36 35 33-73Z"/>
+            <path class="ridge-1" d="M-200 560 0 475 126 366 220 416 386 320 530 434 640 365 743 439 893 295 1041 445 1188 325 1334 445 1440 370 1640 490V1200H-200Z"/>
+            <path class="snow-light" d="m386 320 42 54-40-21-30 28 28-61Zm507-25 49 67-46-27-34 34 31-74Zm295 30 50 66-47-28-36 35 33-73Z"/>
           </g>
 
-          <!-- Nivel 2 (cumbre 02 centrada en x=609, y=353) -->
+          <!-- Nivel 2 (cumbre 02 centrada en x=609, y=375) -->
           <g class="mountain-layer" data-depth="2" data-spread="2">
-            <path class="ridge-2" d="M-200 620 0 545 153 415 294 494 446 335 515 445 609 353 748 485 889 354 1032 481 1194 356 1340 490 1640 600V1200H-200Z"/>
-            <path class="facet-light" d="m153 415 69 70-64-23-50 47 45-94Zm293-80 62 71-56-26-50 45 44-90Zm163 18 62 75-58-29-49 44 45-90Zm280 1 65 77-61-29-48 46 44-94Zm305 2 65 69-62-26-49 43 46-86Z"/>
+            <path class="ridge-2" d="M-200 620 0 545 153 425 294 504 446 375 515 455 609 375 748 495 889 375 1032 495 1194 378 1340 498 1640 600V1200H-200Z"/>
+            <path class="facet-light" d="m153 425 69 70-64-23-50 47 45-94Zm293-50 62 71-56-26-50 45 44-90Zm163 0 62 75-58-29-49 44 45-90Zm280 0 65 77-61-29-48 46 44-94Zm305 3 65 69-62-26-49 43 46-86Z"/>
           </g>
 
-          <!-- Nivel 3 (cumbre 03 centrada en x=831, y=385) -->
+          <!-- Nivel 3 (cumbre 03 centrada en x=831, y=425) -->
           <g class="mountain-layer" data-depth="3" data-spread="1">
-            <path class="ridge-3" d="M-200 690 0 618 167 478 315 561 470 385 610 530 715 455 831 385 968 525 1115 405 1261 540 1440 445 1640 660V1200H-200Z"/>
-            <path class="facet-light" d="m167 478 72 77-66-22-52 47 46-102Zm303-93 63 75-58-27-48 44 43-92Zm361 0 65 76-61-27-48 44 44-93Zm284 20 66 73-63-25-47 44 44-92Z"/>
+            <path class="ridge-3" d="M-200 690 0 618 167 488 315 571 470 435 610 545 715 480 831 425 968 545 1115 435 1261 555 1440 465 1640 660V1200H-200Z"/>
+            <path class="facet-light" d="m167 488 72 77-66-22-52 47 46-102Zm303-53 63 75-58-27-48 44 43-92Zm361-10 65 76-61-27-48 44 44-93Zm284 10 66 73-63-25-47 44 44-92Z"/>
           </g>
 
-          <!-- Nivel 4 (cumbre 04 centrada en x=1054, y=417 + pinos visibles en zona central) -->
+          <!-- Nivel 4 (cumbre 04 centrada en x=1054, y=470 + pinos visibles en zona central) -->
           <g class="mountain-layer" data-depth="4" data-spread="0">
-            <path class="ridge-4" d="M-200 760 0 695 176 555 320 635 485 475 623 605 776 465 920 595 1054 417 1196 595 1340 495 1440 585 1640 720V1200H-200Z"/>
-            <path class="facet-light" d="m176 555 75 70-68-18-53 44 46-96Zm309-80 60 68-55-22-46 42 41-88Zm291-10 68 70-64-23-47 43 43-90Zm278-48 70 68-66-21-49 44 45-91Z"/>
+            <path class="ridge-4" d="M-200 760 0 695 176 555 320 635 485 505 623 615 776 500 920 605 1054 470 1196 605 1340 515 1440 595 1640 720V1200H-200Z"/>
+            <path class="facet-light" d="m176 555 75 70-68-18-53 44 46-96Zm309-50 60 68-55-22-46 42 41-88Zm291-5 68 70-64-23-47 43 43-90Zm278-30 70 68-66-21-49 44 45-91Z"/>
             <g aria-hidden="true">
               <path class="pine" d="m520 672 16-43 16 43h-11v23h-10v-23Zm37 18 12-33 12 33h-8v19h-8v-19Zm380-45 20-54 20 54h-13v28h-14v-28Zm40 31 13-38 13 38h-9v19h-8v-19Zm-310 15 15-41 15 41h-10v22h-10v-22Z"/>
             </g>
           </g>
         </svg>
 
-        <a class="peak p1" data-svg-x="386" data-svg-y="235" data-layer="0" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
+        <a class="peak p1" data-svg-x="386" data-svg-y="320" data-layer="0" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
           <span class="pin">01</span>
           <span class="peak-label">De Primavera a Verano</span>
         </a>
-        <a class="peak p2" data-svg-x="609" data-svg-y="353" data-layer="1" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
+        <a class="peak p2" data-svg-x="609" data-svg-y="375" data-layer="1" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
           <span class="pin">02</span>
           <span class="peak-label">Cuento corto</span>
         </a>
-        <a class="peak p3" data-svg-x="831" data-svg-y="385" data-layer="2" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
+        <a class="peak p3" data-svg-x="831" data-svg-y="425" data-layer="2" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
           <span class="pin">03</span>
           <span class="peak-label">Novela corta</span>
         </a>
-        <a class="peak p4" data-svg-x="1054" data-svg-y="417" data-layer="3" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
+        <a class="peak p4" data-svg-x="1054" data-svg-y="470" data-layer="3" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
           <span class="pin">04</span>
           <span class="peak-label">Novela larga</span>
         </a>
