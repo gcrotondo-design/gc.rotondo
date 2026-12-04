@@ -310,7 +310,7 @@
         outline-offset: 5px;
       }
 
-      /* Posiciones originales de los 4 proyectos */
+      /* Posiciones base de los 4 proyectos */
       .p1 { left: 18%; top: 64.34%; }
       .p2 { left: 39.33%; top: 60.79%; }
       .p3 { left: 60.67%; top: 63.82%; }
@@ -386,22 +386,23 @@
           font-size: 10px;
         }
         .peak-label {
-          max-width: 92px;
-          padding: 4px 6px;
+          max-width: 78px;
+          padding: 4px 5px;
           font-size: 8px;
           line-height: 1.25;
           white-space: normal;
         }
       }
 
-      @media (max-width: 380px) {
+      @media (max-width: 420px) {
         .shell { width: calc(100% - 16px); }
         .brand { font-size: 11px; gap: 6px; }
         .brand img { width: 27px; height: 27px; }
         .theme-toggle,
         .menu-toggle { padding: 6px 8px; font-size: 9px; }
         .sky-copy { width: calc(100% - 28px); }
-        .peak-label { max-width: 78px; font-size: 7.5px; }
+        .pin { width: 31px; height: 31px; font-size: 9.5px; }
+        .peak-label { max-width: 66px; padding: 3px 4px; font-size: 7.5px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -443,7 +444,6 @@
           <p class="edition">¡Bienvenidos!<b>—</b> Edición 01</p>
         </div>
 
-        <!-- preserveAspectRatio="xMidYMax slice" mantiene intacta la proporción de las montañas, sol, nubes y pinos -->
         <svg class="landscape-svg" id="landscape-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cordillera ilustrada con cuatro cumbres, cada una enlazada a un proyecto">
           <defs>
             <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
@@ -523,19 +523,19 @@
           </g>
         </svg>
 
-        <a class="peak p1" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
+        <a class="peak p1" data-svg-x="259" data-svg-y="489" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
           <span class="pin">01</span>
           <span class="peak-label">De Primavera a Verano</span>
         </a>
-        <a class="peak p2" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
+        <a class="peak p2" data-svg-x="566" data-svg-y="462" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
           <span class="pin">02</span>
           <span class="peak-label">Cuento corto</span>
         </a>
-        <a class="peak p3" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
+        <a class="peak p3" data-svg-x="874" data-svg-y="485" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
           <span class="pin">03</span>
           <span class="peak-label">Novela corta</span>
         </a>
-        <a class="peak p4" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
+        <a class="peak p4" data-svg-x="1181" data-svg-y="515" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
           <span class="pin">04</span>
           <span class="peak-label">Novela larga</span>
         </a>
@@ -551,17 +551,55 @@
         const button = document.querySelector('.theme-toggle');
         const label = button.querySelector('span');
         const stage = document.getElementById('landscape');
+        const sun = document.getElementById('sun');
         const layers = [...stage.querySelectorAll('.mountain-layer')];
+        const peaks = [...stage.querySelectorAll('.peak')];
+        const layerShifts = [0, 0, 0, 0];
 
-        if (menuBtn) {
+        if (menuBtn && header) {
           menuBtn.addEventListener('click', () => {
-            const open = header.classList.toggle('nav-open');
-            menuBtn.setAttribute('aria-expanded', String(open));
+            const isOpen = header.classList.toggle('nav-open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
           });
-          document.addEventListener('click', (e) => {
-            if (!header.contains(e.target) && header.classList.contains('nav-open')) {
-              header.classList.remove('nav-open');
-              menuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        function syncLayout() {
+          const r = stage.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+
+          const scale = Math.max(r.width / 1440, r.height / 760);
+          const offsetX = (r.width - 1440 * scale) / 2;
+          const offsetY = r.height - 760 * scale;
+
+          // Mantiene el sol visible dentro del cuadrante superior derecho en cualquier pantalla
+          const rightEdgeSvgX = (r.width - offsetX) / scale;
+          const sunX = Math.min(1230, rightEdgeSvgX - 85);
+          sun.setAttribute('transform', `translate(${sunX.toFixed(1)} 155)`);
+
+          // Centra horizontalmente los 4 proyectos sin recortarlos en los bordes en celular
+          const safeMargin = r.width < 480 ? 44 : r.width < 760 ? 56 : 90;
+          const minCenterSvgX = (safeMargin - offsetX) / scale;
+          const maxCenterSvgX = (r.width - safeMargin - offsetX) / scale;
+          const availableSpan = Math.max(120, maxCenterSvgX - minCenterSvgX);
+          const originalSpan = 1181 - 259; // 922
+          const spreadFactor = Math.min(1, availableSpan / originalSpan);
+          const centerX = 720;
+
+          peaks.forEach((peak, idx) => {
+            const origX = Number(peak.dataset.svgX);
+            const origY = Number(peak.dataset.svgY);
+            const targetSvgX = centerX + (origX - centerX) * spreadFactor;
+            const shiftSvgX = targetSvgX - origX;
+            layerShifts[idx] = shiftSvgX * scale;
+
+            const screenX = offsetX + targetSvgX * scale;
+            const screenY = offsetY + origY * scale;
+
+            peak.style.left = `${screenX.toFixed(1)}px`;
+            peak.style.top = `${screenY.toFixed(1)}px`;
+
+            if (layers[idx]) {
+              layers[idx].setAttribute('transform', `translate(${shiftSvgX.toFixed(1)} 85)`);
             }
           });
         }
@@ -573,6 +611,9 @@
         }
 
         setTheme(localStorage.getItem(key) === 'sunset');
+        syncLayout();
+        new ResizeObserver(syncLayout).observe(stage);
+
         button.addEventListener('click', () => {
           const sunset = !body.classList.contains('sunset-mode');
           localStorage.setItem(key, sunset ? 'sunset' : 'morning');
@@ -582,13 +623,12 @@
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           stage.addEventListener('pointermove', (event) => {
             const r = stage.getBoundingClientRect();
-            const x = (event.clientX - r.left) / r.width - 0.5;
-            const y = (event.clientY - r.top) / r.height - 0.5;
+            const x = (event.clientX - r.left) / r.width - .5;
+            const y = (event.clientY - r.top) / r.height - .5;
             layers.forEach((layer, index) => {
               layer.style.transform = `translate(${-x * (index + 1) * 9}px, ${-y * (index + 1) * 1.1}px)`;
             });
           });
-
           stage.addEventListener('pointerleave', () => {
             layers.forEach((layer) => {
               layer.style.transform = '';
