@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#f6f1e7">
-    <meta name="description" content="G. C. Rotondo — Portfolio literario">
+    <link rel="icon" href="icon_gio.png" type="image/png">
+    <meta name="description" content="G. C. Rotondo">
     <title>G. C. Rotondo — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,8 +80,12 @@
       }
       a { color: inherit; }
 
-      .shell { width: min(1120px, calc(100% - 40px)); margin: auto; }
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: auto;
+      }
 
+      /* Header flexible para todos los dispositivos */
       .site-header {
         position: fixed;
         inset: 0 0 auto;
@@ -95,7 +100,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 12px;
       }
       .brand {
         display: flex;
@@ -105,23 +110,21 @@
         font-size: 13px;
         font-weight: 700;
         white-space: nowrap;
+        min-width: 0;
       }
-      .brand-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid var(--line);
-        background: var(--sky-mid);
-        color: var(--accent);
-        display: grid;
-        place-items: center;
-        font-size: 11px;
-        font-weight: 700;
+      .brand img {
+        width: 36px;
+        height: 36px;
         flex-shrink: 0;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: 50%;
       }
-      .brand-secondary { color: var(--muted); font-weight: 400; }
-
-      .header-actions {
+      .brand-secondary {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .header-controls {
         display: flex;
         align-items: center;
         gap: clamp(10px, 2vw, 24px);
@@ -129,38 +132,40 @@
       .nav {
         display: flex;
         align-items: center;
-        gap: clamp(10px, 2vw, 24px);
+        gap: clamp(12px, 2vw, 24px);
         font-size: 12px;
         color: var(--muted);
         white-space: nowrap;
       }
-      .nav a { text-decoration: none; }
-      .nav a:hover, .nav a:focus-visible, .nav a[aria-current=page] { color: var(--ink); }
-
-      .theme-toggle {
+      .nav a {
+        text-decoration: none;
+        padding-block: 4px;
+      }
+      .nav a:hover,
+      .nav a:focus-visible,
+      .nav a[aria-current=page] {
+        color: var(--ink);
+      }
+      .theme-toggle,
+      .menu-toggle {
         border: 1px solid var(--line);
         border-radius: 999px;
         background: var(--glass);
         color: var(--ink);
         padding: 8px 11px;
+        font-family: inherit;
         font-size: 11px;
         cursor: pointer;
         white-space: nowrap;
       }
       .menu-toggle {
         display: none;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--glass);
-        color: var(--ink);
-        padding: 7px 11px;
-        font-size: 11px;
         font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
       }
 
-      main { padding-top: var(--header-h); }
+      main {
+        padding-top: var(--header-h);
+      }
 
       .landscape {
         position: relative;
@@ -230,7 +235,10 @@
         line-height: .98;
         letter-spacing: -.06em;
       }
-      .sky-copy h1 em { color: var(--accent); font-style: normal; }
+      .sky-copy h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
       .intro {
         max-width: 570px;
         margin: 0;
@@ -246,7 +254,10 @@
         letter-spacing: .08em;
         text-transform: uppercase;
       }
-      .edition b { padding-inline: 7px; color: var(--accent); }
+      .edition b {
+        padding-inline: 7px;
+        color: var(--accent);
+      }
 
       .peak {
         position: absolute;
@@ -283,12 +294,14 @@
         white-space: nowrap;
         box-shadow: 0 3px 12px #2b1d121f;
       }
-      .peak:hover .pin, .peak:focus-visible .pin {
+      .peak:hover .pin,
+      .peak:focus-visible .pin {
         transform: scale(1.13);
         background: var(--accent);
         color: white;
       }
-      .peak:hover .peak-label, .peak:focus-visible .peak-label {
+      .peak:hover .peak-label,
+      .peak:focus-visible .peak-label {
         background: #71391f;
         color: white;
       }
@@ -297,57 +310,98 @@
         outline-offset: 5px;
       }
 
-      /* Posición inicial centrada sobre los cuatro picos antes de calcular escala */
-      .p1 { left: 26.8%; top: 42.1%; }
-      .p2 { left: 42.3%; top: 53.3%; }
-      .p3 { left: 57.7%; top: 56.6%; }
-      .p4 { left: 73.2%; top: 60.8%; }
+      /* Posiciones originales de los 4 proyectos */
+      .p1 { left: 18%; top: 64.34%; }
+      .p2 { left: 39.33%; top: 60.79%; }
+      .p3 { left: 60.67%; top: 63.82%; }
+      .p4 { left: 82%; top: 67.76%; }
 
       @keyframes drift {
         to { transform: translateX(.5%); }
       }
 
-      @media (max-width: 768px) {
-        :root { --header-h: 66px; }
+      @media (max-width: 760px) {
+        :root { --header-h: 64px; }
         .shell { width: calc(100% - 24px); }
-        .brand { font-size: 11px; gap: 7px; }
-        .brand-mark { width: 30px; height: 30px; font-size: 10px; }
+        .brand { font-size: 12px; gap: 7px; }
+        .brand img { width: 31px; height: 31px; }
         .brand-secondary { display: none; }
-        .header-actions { gap: 8px; }
+        .header-controls { gap: 6px; }
+        .theme-toggle,
+        .menu-toggle {
+          padding: 7px 10px;
+          font-size: 10px;
+        }
         .menu-toggle { display: inline-flex; align-items: center; gap: 5px; }
+
         .nav {
           display: none;
-          position: fixed;
+          position: absolute;
           top: var(--header-h);
           left: 0;
           right: 0;
           flex-direction: column;
-          align-items: flex-start;
-          gap: 14px;
-          padding: 18px 20px;
+          align-items: stretch;
+          gap: 0;
           background: var(--glass);
           border-bottom: 1px solid var(--line);
-          backdrop-filter: blur(14px);
-          font-size: 14px;
+          padding: 8px 16px 14px;
+          backdrop-filter: blur(16px);
+          box-shadow: 0 12px 24px rgba(36, 30, 26, .08);
         }
-        .nav.is-open { display: flex; }
-        .theme-toggle { padding: 7px 9px; font-size: 10px; }
-        .landscape { height: calc(100svh - var(--header-h)); min-height: 440px; }
-        .sky-copy { top: 22px; width: calc(100% - 32px); }
-        .sky-copy h1 { font-size: clamp(42px, 12vw, 62px); }
-        .intro { max-width: 420px; font-size: 13px; }
-        .edition { margin-top: 13px; font-size: 8px; }
-        .pin { width: 33px; height: 33px; font-size: 10px; }
-        .peak-label { max-width: 105px; padding: 4px 6px; font-size: 8px; white-space: normal; }
+        .site-header.nav-open .nav {
+          display: flex;
+        }
+        .nav a {
+          padding: 11px 6px;
+          font-size: 13px;
+          border-bottom: 1px solid var(--line);
+        }
+        .nav a:last-child {
+          border-bottom: none;
+        }
+
+        .landscape {
+          height: calc(100svh - var(--header-h));
+          min-height: 460px;
+        }
+        .sky-copy {
+          top: 22px;
+          width: calc(100% - 32px);
+        }
+        .sky-copy h1 {
+          font-size: clamp(40px, 11.5vw, 60px);
+        }
+        .intro {
+          max-width: 420px;
+          font-size: 13px;
+        }
+        .edition {
+          margin-top: 12px;
+          font-size: 9px;
+        }
+        .pin {
+          width: 34px;
+          height: 34px;
+          font-size: 10px;
+        }
+        .peak-label {
+          max-width: 92px;
+          padding: 4px 6px;
+          font-size: 8px;
+          line-height: 1.25;
+          white-space: normal;
+        }
       }
 
       @media (max-width: 380px) {
         .shell { width: calc(100% - 16px); }
-        .theme-toggle { padding: 6px 8px; font-size: 9px; }
-        .menu-toggle { padding: 6px 9px; font-size: 10px; }
-        .brand-mark { width: 27px; height: 27px; font-size: 9px; }
+        .brand { font-size: 11px; gap: 6px; }
+        .brand img { width: 27px; height: 27px; }
+        .theme-toggle,
+        .menu-toggle { padding: 6px 8px; font-size: 9px; }
         .sky-copy { width: calc(100% - 28px); }
-        .peak-label { max-width: 82px; font-size: 7.5px; }
+        .peak-label { max-width: 78px; font-size: 7.5px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -361,13 +415,13 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="shell header-inner">
         <a class="brand" href="index.html" aria-label="G. C. Rotondo, inicio">
-          <span class="brand-mark" aria-hidden="true">GR</span>
+          <img src="logo_gio.png" alt="" onerror="this.style.display='none'">
           <span>G. C. ROTONDO <span class="brand-secondary">/ PORTFOLIO</span></span>
         </a>
-        <div class="header-actions">
+        <div class="header-controls">
           <nav class="nav" id="primary-nav" aria-label="Navegación principal">
             <a href="index.html" aria-current="page">Inicio</a>
             <a href="proyectos.html">Proyectos</a>
@@ -389,7 +443,8 @@
           <p class="edition">¡Bienvenidos!<b>—</b> Edición 01</p>
         </div>
 
-        <svg class="landscape-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cordillera ilustrada con cuatro cumbres, cada una enlazada a un proyecto">
+        <!-- preserveAspectRatio="xMidYMax slice" mantiene intacta la proporción de las montañas, sol, nubes y pinos -->
+        <svg class="landscape-svg" id="landscape-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cordillera ilustrada con cuatro cumbres, cada una enlazada a un proyecto">
           <defs>
             <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
               <stop stop-color="var(--sky-top,#f6f1e7)"/>
@@ -421,16 +476,15 @@
             </filter>
           </defs>
 
-          <rect class="sky-fill" x="-400" y="-1200" width="2240" height="2000"/>
+          <rect class="sky-fill" x="-720" y="-400" width="2880" height="1200"/>
 
-          <!-- Sol y nubes conservando las posiciones del diseño original dentro de la franja visible -->
-          <g id="sun" transform="translate(960 155)">
+          <g id="sun" transform="translate(1230 155)">
             <circle class="sun-halo" cx="0" cy="0" r="100"/>
             <circle class="sun-core" cx="0" cy="0" r="39"/>
           </g>
 
           <g class="clouds">
-            <g transform="translate(520 210)">
+            <g transform="translate(75 220)">
               <ellipse class="cloud-shadow cloud" cx="0" cy="12" rx="68" ry="17"/>
               <ellipse class="cloud-body cloud" cx="-18" cy="0" rx="34" ry="18"/>
               <ellipse class="cloud-body cloud" cx="15" cy="-7" rx="39" ry="24"/>
@@ -444,47 +498,44 @@
             </g>
           </g>
 
-          <!-- Nivel 1 (cumbre 01 centrada en x=386, y=320) -->
-          <g class="mountain-layer" data-depth="1" data-spread="3">
-            <path class="ridge-1" d="M-200 560 0 475 126 366 220 416 386 320 530 434 640 365 743 439 893 295 1041 445 1188 325 1334 445 1440 370 1640 490V1200H-200Z"/>
-            <path class="snow-light" d="m386 320 42 54-40-21-30 28 28-61Zm507-25 49 67-46-27-34 34 31-74Zm295 30 50 66-47-28-36 35 33-73Z"/>
+          <g class="mountain-layer" data-depth="1" transform="translate(0 85)">
+            <path class="ridge-1" d="M-400 540 L0 425 126 316 200 356 349 182 493 384 610 270 713 369 863 204 1011 382 1158 245 1304 375 1440 282 L1840 460 V760 H-400 Z"/>
+            <path class="snow-light" d="m349 182 48 67-46-27-35 34 33-74Zm514 22 49 67-46-27-34 34 31-74Zm295 41 50 66-47-28-36 35 33-73Z"/>
           </g>
 
-          <!-- Nivel 2 (cumbre 02 centrada en x=609, y=375) -->
-          <g class="mountain-layer" data-depth="2" data-spread="2">
-            <path class="ridge-2" d="M-200 620 0 545 153 425 294 504 446 375 515 455 609 375 748 495 889 375 1032 495 1194 378 1340 498 1640 600V1200H-200Z"/>
-            <path class="facet-light" d="m153 425 69 70-64-23-50 47 45-94Zm293-50 62 71-56-26-50 45 44-90Zm163 0 62 75-58-29-49 44 45-90Zm280 0 65 77-61-29-48 46 44-94Zm305 3 65 69-62-26-49 43 46-86Z"/>
+          <g class="mountain-layer" data-depth="2" transform="translate(0 85)">
+            <path class="ridge-2" d="M-400 610 L0 493 153 363 274 442 426 274 558 412 704 254 838 417 989 289 1132 416 1294 291 1440 425 L1840 560 V760 H-400 Z"/>
+            <path class="facet-light" d="m153 363 69 70-64-23-50 47 45-94Zm273-89 62 71-56-26-50 45 44-90Zm278-20 62 75-58-29-49 44 45-90Zm285 35 65 77-61-29-48 46 44-94Zm305 2 65 69-62-26-49 43 46-86Z"/>
           </g>
 
-          <!-- Nivel 3 (cumbre 03 centrada en x=831, y=425) -->
-          <g class="mountain-layer" data-depth="3" data-spread="1">
-            <path class="ridge-3" d="M-200 690 0 618 167 488 315 571 470 435 610 545 715 480 831 425 968 545 1115 435 1261 555 1440 465 1640 660V1200H-200Z"/>
-            <path class="facet-light" d="m167 488 72 77-66-22-52 47 46-102Zm303-53 63 75-58-27-48 44 43-92Zm361-10 65 76-61-27-48 44 44-93Zm284 10 66 73-63-25-47 44 44-92Z"/>
+          <g class="mountain-layer" data-depth="3" transform="translate(0 85)">
+            <path class="ridge-3" d="M-400 680 L0 566 167 426 295 509 450 330 590 475 730 298 868 462 1015 335 1161 480 1312 356 1440 478 L1840 610 V760 H-400 Z"/>
+            <path class="facet-light" d="m167 426 72 77-66-22-52 47 46-102Zm283-96 63 75-58-27-48 44 43-92Zm280-32 65 76-61-27-48 44 44-93Zm285 37 66 73-63-25-47 44 44-92Zm297-19 64 68-62-25-46 43 44-86Z"/>
           </g>
 
-          <!-- Nivel 4 (cumbre 04 centrada en x=1054, y=470 + pinos visibles en zona central) -->
-          <g class="mountain-layer" data-depth="4" data-spread="0">
-            <path class="ridge-4" d="M-200 760 0 695 176 555 320 635 485 505 623 615 776 500 920 605 1054 470 1196 605 1340 515 1440 595 1640 720V1200H-200Z"/>
-            <path class="facet-light" d="m176 555 75 70-68-18-53 44 46-96Zm309-50 60 68-55-22-46 42 41-88Zm291-5 68 70-64-23-47 43 43-90Zm278-30 70 68-66-21-49 44 45-91Z"/>
-            <g aria-hidden="true">
-              <path class="pine" d="m520 672 16-43 16 43h-11v23h-10v-23Zm37 18 12-33 12 33h-8v19h-8v-19Zm380-45 20-54 20 54h-13v28h-14v-28Zm40 31 13-38 13 38h-9v19h-8v-19Zm-310 15 15-41 15 41h-10v22h-10v-22Z"/>
-            </g>
+          <g class="mountain-layer" data-depth="4" transform="translate(0 85)">
+            <path class="ridge-4" d="M-400 720 L0 645 176 497 300 573 465 409 603 541 756 382 900 531 1054 400 1196 547 1340 435 1440 532 L1840 660 V760 H-400 Z"/>
+            <path class="facet-light" d="m176 497 75 70-68-18-53 44 46-96Zm289-88 60 68-55-22-46 42 41-88Zm291-27 68 70-64-23-47 43 43-90Zm298 18 70 68-66-21-49 44 45-91Zm286 35 57 54-58-17-38 34 40-71Z"/>
+          </g>
+
+          <g aria-hidden="true">
+            <path class="pine" d="m75 659 16-43 16 43H96v23h-10v-23Zm37 18 12-33 12 33h-8v19h-8v-19Zm1190-95 20-54 20 54h-13v28h-14v-28Zm40 31 13-38 13 38h-9v19h-8v-19Zm-1110 52 15-41 15 41h-10v22h-10v-22Z"/>
           </g>
         </svg>
 
-        <a class="peak p1" data-svg-x="386" data-svg-y="320" data-layer="0" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
+        <a class="peak p1" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano">
           <span class="pin">01</span>
           <span class="peak-label">De Primavera a Verano</span>
         </a>
-        <a class="peak p2" data-svg-x="609" data-svg-y="375" data-layer="1" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
+        <a class="peak p2" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto">
           <span class="pin">02</span>
           <span class="peak-label">Cuento corto</span>
         </a>
-        <a class="peak p3" data-svg-x="831" data-svg-y="425" data-layer="2" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
+        <a class="peak p3" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta">
           <span class="pin">03</span>
           <span class="peak-label">Novela corta</span>
         </a>
-        <a class="peak p4" data-svg-x="1054" data-svg-y="470" data-layer="3" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
+        <a class="peak p4" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga">
           <span class="pin">04</span>
           <span class="peak-label">Novela larga</span>
         </a>
@@ -495,75 +546,24 @@
       (() => {
         const key = 'gcrotondo-theme';
         const body = document.body;
+        const header = document.getElementById('site-header');
+        const menuBtn = document.querySelector('.menu-toggle');
         const button = document.querySelector('.theme-toggle');
         const label = button.querySelector('span');
-        const menuToggle = document.querySelector('.menu-toggle');
-        const primaryNav = document.getElementById('primary-nav');
         const stage = document.getElementById('landscape');
         const layers = [...stage.querySelectorAll('.mountain-layer')];
-        const peaks = [...stage.querySelectorAll('.peak')];
 
-        let layerSpreadOffsets = [0, 0, 0, 0];
-        let layerShiftX = [0, 0, 0, 0];
-        let pointerOffset = { x: 0, y: 0 };
-
-        function applyLayerTransforms() {
-          layers.forEach((layer, idx) => {
-            const depth = Number(layer.dataset.depth || idx + 1);
-            const px = -pointerOffset.x * depth * 9;
-            const py = -pointerOffset.y * depth * 1.1;
-            layer.setAttribute('transform', `translate(${layerShiftX[idx].toFixed(1)} ${layerSpreadOffsets[idx].toFixed(1)})`);
-            layer.style.transform = `translate(${px}px, ${py}px)`;
+        if (menuBtn) {
+          menuBtn.addEventListener('click', () => {
+            const open = header.classList.toggle('nav-open');
+            menuBtn.setAttribute('aria-expanded', String(open));
           });
-        }
-
-        function updateLayout() {
-          const rect = stage.getBoundingClientRect();
-          const vbW = 1440;
-          const vbH = 760;
-
-          const scale = Math.max(rect.width / vbW, rect.height / vbH);
-          const renderedW = vbW * scale;
-          const renderedH = vbH * scale;
-
-          const offsetX = (rect.width - renderedW) / 2;
-          const offsetY = rect.height - renderedH;
-
-          // Separación vertical proporcional entre planos en pantallas altas sin perder la forma
-          const extraHeightInVb = Math.max(0, (rect.height / scale) - vbH);
-          const maxSpreadStep = Math.min(extraHeightInVb * 0.14, 42);
-
-          layers.forEach((layer, idx) => {
-            const spreadFactor = Number(layer.dataset.spread || 0);
-            layerSpreadOffsets[idx] = -spreadFactor * maxSpreadStep;
+          document.addEventListener('click', (e) => {
+            if (!header.contains(e.target) && header.classList.contains('nav-open')) {
+              header.classList.remove('nav-open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            }
           });
-
-          // En pantallas angostas acercamos horizontalmente las 4 cumbres centradas para que entren dentro del ancho visible
-          const margin = rect.width < 420 ? 42 : rect.width < 768 ? 58 : 80;
-          const usableWidth = Math.max(220, rect.width - margin * 2);
-          const targetScreenXs = [
-            margin + usableWidth * 0.14,
-            margin + usableWidth * 0.38,
-            margin + usableWidth * 0.62,
-            margin + usableWidth * 0.86
-          ];
-
-          peaks.forEach((peak, idx) => {
-            const origSvgX = Number(peak.dataset.svgX);
-            const origScreenX = offsetX + origSvgX * scale;
-            const desiredScreenX = rect.width < 920 ? targetScreenXs[idx] : origScreenX;
-            const shiftScreenX = desiredScreenX - origScreenX;
-
-            layerShiftX[idx] = shiftScreenX / scale;
-
-            const svgY = Number(peak.dataset.svgY) + layerSpreadOffsets[idx];
-            const screenY = offsetY + svgY * scale;
-
-            peak.style.left = `${desiredScreenX}px`;
-            peak.style.top = `${screenY}px`;
-          });
-
-          applyLayerTransforms();
         }
 
         function setTheme(sunset) {
@@ -572,15 +572,7 @@
           label.textContent = sunset ? 'Tarde cobriza' : 'Mañana crema';
         }
 
-        menuToggle.addEventListener('click', () => {
-          const isOpen = primaryNav.classList.toggle('is-open');
-          menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-
         setTheme(localStorage.getItem(key) === 'sunset');
-        updateLayout();
-        new ResizeObserver(updateLayout).observe(stage);
-
         button.addEventListener('click', () => {
           const sunset = !body.classList.contains('sunset-mode');
           localStorage.setItem(key, sunset ? 'sunset' : 'morning');
@@ -590,14 +582,17 @@
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           stage.addEventListener('pointermove', (event) => {
             const r = stage.getBoundingClientRect();
-            pointerOffset.x = (event.clientX - r.left) / r.width - 0.5;
-            pointerOffset.y = (event.clientY - r.top) / r.height - 0.5;
-            applyLayerTransforms();
+            const x = (event.clientX - r.left) / r.width - 0.5;
+            const y = (event.clientY - r.top) / r.height - 0.5;
+            layers.forEach((layer, index) => {
+              layer.style.transform = `translate(${-x * (index + 1) * 9}px, ${-y * (index + 1) * 1.1}px)`;
+            });
           });
 
           stage.addEventListener('pointerleave', () => {
-            pointerOffset = { x: 0, y: 0 };
-            applyLayerTransforms();
+            layers.forEach((layer) => {
+              layer.style.transform = '';
+            });
           });
         }
       })();
