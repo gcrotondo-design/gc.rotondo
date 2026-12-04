@@ -11,34 +11,748 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-:root{--sky-top:#f6f1e7;--sky-mid:#efe3d0;--sky-bot:#e5d3b8;--sun-core:#fff9ee;--sun-glow:rgba(204,146,86,.34);--cloud-fill:rgba(255,250,242,.8);--cloud-shadow:rgba(188,158,126,.42);--m1-light:#dfc3a5;--m1-mid:#c7a482;--m1-shadow:#a27e5e;--m2-light:#d4ae87;--m2-mid:#b38860;--m2-shadow:#8b6442;--m3-light:#c8966b;--m3-mid:#a36e46;--m3-shadow:#7a4d2d;--m4-light:#b37b54;--m4-mid:#8c5837;--m4-shadow:#633b22;--pine:#452614;--ink:#241e1a;--muted:#62554b;--accent:#9e532b;--glass:rgba(250,246,238,.94);--line:rgba(36,30,26,.14);--header-h:74px}body.sunset-mode{--sky-top:#f2d7b6;--sky-mid:#e6b58a;--sky-bot:#d59469;--sun-core:#fff2d6;--sun-glow:rgba(214,118,56,.38);--cloud-fill:rgba(255,240,222,.72);--cloud-shadow:rgba(176,114,76,.42);--m1-light:#cfa07e;--m1-mid:#b07c5b;--m1-shadow:#88593d;--m2-light:#c28962;--m2-mid:#9e6643;--m2-shadow:#76472b;--m3-light:#b3744c;--m3-mid:#8a5130;--m3-shadow:#63361d;--m4-light:#9b5e3a;--m4-mid:#734023;--m4-shadow:#4e2914;--pine:#381b0c;--ink:#211812;--muted:#5a4639;--accent:#a8491e;--glass:rgba(250,241,229,.95);--line:rgba(33,24,18,.15)}*{box-sizing:border-box}html{height:100%;scroll-behavior:smooth}body{min-height:100%;margin:0;background:var(--sky-top);color:var(--ink);font-family:'DM Sans',sans-serif;transition:background .3s,color .3s}a{color:inherit}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.site-header{position:fixed;inset:0 0 auto;z-index:30;height:var(--header-h);background:var(--glass);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}.brand img{width:36px;height:36px;object-fit:cover;border:1px solid var(--line);border-radius:50%}.brand-secondary{color:var(--muted);font-weight:400}.nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-size:12px;color:var(--muted);white-space:nowrap}.nav a{text-decoration:none}.nav a:hover,.nav a:focus-visible,.nav a[aria-current=page]{color:var(--ink)}.theme-toggle{border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--ink);padding:8px 11px;font-size:11px;cursor:pointer;white-space:nowrap}main{padding-top:var(--header-h)}.landscape{position:relative;height:calc(100svh - var(--header-h));min-height:500px;overflow:hidden;isolation:isolate;background:linear-gradient(var(--sky-top),var(--sky-mid) 60%,var(--sky-bot))}.landscape-svg{position:absolute;inset:0;width:100%;height:100%;display:block}.sky-fill{fill:url(#sky-gradient)}.ridge-1{fill:url(#ridge1)}.ridge-2{fill:url(#ridge2)}.ridge-3{fill:url(#ridge3)}.ridge-4{fill:url(#ridge4)}.sun-core{fill:var(--sun-core)}.sun-halo{fill:var(--sun-glow);filter:url(#sun-blur)}.cloud-body{fill:var(--cloud-fill)}.cloud-shadow{fill:var(--cloud-shadow)}.snow-light{fill:#fff5e5;opacity:.78}.facet-light{fill:#fff0d9;opacity:.22}.pine{fill:var(--pine)}.clouds{animation:drift 44s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.cloud{transform-box:fill-box;transform-origin:center;scale:.76}.mountain-layer{transition:transform .35s ease;transform-box:fill-box;transform-origin:center}.sky-copy{position:absolute;z-index:8;top:clamp(24px,5vh,52px);left:50%;width:min(1120px,calc(100% - 40px));transform:translateX(-50%);pointer-events:none}.eyebrow{margin:0 0 8px;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.sky-copy h1{margin:0 0 9px;font-size:clamp(46px,7vw,78px);line-height:.98;letter-spacing:-.06em}.sky-copy h1 em{color:var(--accent);font-style:normal}.intro{max-width:570px;margin:0;color:var(--muted);font-size:clamp(13px,1.35vw,15px);line-height:1.65}.edition{margin:15px 0 0;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.edition b{padding-inline:7px;color:var(--accent)}.peak{position:absolute;z-index:9;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px;text-decoration:none;color:#38291e}.pin{width:39px;height:39px;display:grid;place-items:center;border:1px solid #fffaf0;border-radius:50%;background:var(--glass);color:#71391f;font-size:11px;font-weight:700;box-shadow:0 4px 16px #2b1d1233;transition:.2s}.peak-label{max-width:170px;padding:5px 9px;border-radius:2px;background:#faf5ebf5;font-size:9px;font-weight:600;text-align:center;white-space:nowrap;box-shadow:0 3px 12px #2b1d121f}.peak:hover .pin,.peak:focus-visible .pin{transform:scale(1.13);background:var(--accent);color:white}.peak:hover .peak-label,.peak:focus-visible .peak-label{background:#71391f;color:white}.peak:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.p1{left:18%;top:64.34%}.p2{left:39.33%;top:60.79%}.p3{left:60.67%;top:63.82%}.p4{left:82%;top:67.76%}@keyframes drift{to{transform:translateX(.5%)}}@media(max-width:700px){:root{--header-h:66px}.shell{width:calc(100% - 24px)}.brand{font-size:11px;gap:7px}.brand img{width:31px;height:31px}.brand-secondary{display:none}.nav{gap:8px;font-size:10px}.nav>a:nth-child(3){display:none}.theme-toggle{padding:7px 8px;font-size:9px}.landscape{height:calc(100svh - var(--header-h));min-height:440px}.sky-copy{top:22px;width:calc(100% - 32px)}.sky-copy h1{font-size:clamp(42px,12vw,62px)}.intro{max-width:420px;font-size:13px}.edition{margin-top:13px;font-size:8px}.pin{width:33px;height:33px}.peak-label{max-width:115px;padding:4px 6px;font-size:8px;white-space:normal}.p1{left:14%}.p2{left:38%}.p3{left:62%}.p4{left:86%}}@media(max-width:380px){.shell{width:calc(100% - 16px)}.nav{gap:5px;font-size:9px}.theme-toggle{padding:6px;font-size:8px}.brand img{width:27px;height:27px}.sky-copy{width:calc(100% - 28px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+      :root {
+        --sky-top: #f6f1e7;
+        --sky-mid: #efe3d0;
+        --sky-bot: #e5d3b8;
+        --sun-core: #fff9ee;
+        --sun-glow: rgba(204, 146, 86, .34);
+        --cloud-fill: rgba(255, 250, 242, .8);
+        --cloud-shadow: rgba(188, 158, 126, .42);
+        --m1-light: #dfc3a5;
+        --m1-mid: #c7a482;
+        --m1-shadow: #a27e5e;
+        --m2-light: #d4ae87;
+        --m2-mid: #b38860;
+        --m2-shadow: #8b6442;
+        --m3-light: #c8966b;
+        --m3-mid: #a36e46;
+        --m3-shadow: #7a4d2d;
+        --m4-light: #b37b54;
+        --m4-mid: #8c5837;
+        --m4-shadow: #633b22;
+        --pine: #452614;
+        --ink: #241e1a;
+        --muted: #62554b;
+        --accent: #9e532b;
+        --glass: rgba(250, 246, 238, .94);
+        --line: rgba(36, 30, 26, .14);
+        --header-h: 74px;
+      }
+
+      body.sunset-mode {
+        --sky-top: #f2d7b6;
+        --sky-mid: #e6b58a;
+        --sky-bot: #d59469;
+        --sun-core: #fff2d6;
+        --sun-glow: rgba(214, 118, 56, .38);
+        --cloud-fill: rgba(255, 240, 222, .72);
+        --cloud-shadow: rgba(176, 114, 76, .42);
+        --m1-light: #cfa07e;
+        --m1-mid: #b07c5b;
+        --m1-shadow: #88593d;
+        --m2-light: #c28962;
+        --m2-mid: #9e6643;
+        --m2-shadow: #76472b;
+        --m3-light: #b3744c;
+        --m3-mid: #8a5130;
+        --m3-shadow: #63361d;
+        --m4-light: #9b5e3a;
+        --m4-mid: #734023;
+        --m4-shadow: #4e2914;
+        --pine: #381b0c;
+        --ink: #211812;
+        --muted: #5a4639;
+        --accent: #a8491e;
+        --glass: rgba(250, 241, 229, .95);
+        --line: rgba(33, 24, 18, .15);
+      }
+
+- {
+        box-sizing: border-box;
+      }
+
+      html {
+        height: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--sky-top);
+        color: var(--ink);
+        font-family: 'DM Sans', sans-serif;
+        transition: background .3s, color .3s;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: auto;
+      }
+
+      /* Header adaptable */
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 30;
+        height: var(--header-h);
+        background: var(--glass);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: #eadcc9;
+      }
+
+      .brand-secondary {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 24px);
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .nav a {
+        text-decoration: none;
+      }
+
+      .nav a:hover,
+      .nav a:focus-visible,
+      .nav a[aria-current=page] {
+        color: var(--ink);
+      }
+
+      .theme-toggle,
+      .menu-toggle {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--glass);
+        color: var(--ink);
+        padding: 8px 11px;
+        font-size: 11px;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        gap: 6px;
+      }
+
+      main {
+        padding-top: var(--header-h);
+      }
+
+      /* Escena principal */
+      .landscape {
+        position: relative;
+        height: calc(100svh - var(--header-h));
+        min-height: 500px;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(var(--sky-top), var(--sky-mid) 60%, var(--sky-bot));
+      }
+
+      .landscape-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .sky-fill { fill: url(#sky-gradient); }
+      .ridge-1 { fill: url(#ridge1); }
+      .ridge-2 { fill: url(#ridge2); }
+      .ridge-3 { fill: url(#ridge3); }
+      .ridge-4 { fill: url(#ridge4); }
+      .sun-core { fill: var(--sun-core); }
+      .sun-halo { fill: var(--sun-glow); filter: url(#sun-blur); }
+      .cloud-body { fill: var(--cloud-fill); }
+      .cloud-shadow { fill: var(--cloud-shadow); }
+      .snow-light { fill: #fff5e5; opacity: .78; }
+      .facet-light { fill: #fff0d9; opacity: .22; }
+      .pine { fill: var(--pine); }
+
+      .clouds {
+        animation: drift 44s ease-in-out infinite alternate;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .cloud {
+        transform-box: fill-box;
+        transform-origin: center;
+        scale: .76;
+      }
+
+      .mountain-layer {
+        transition: transform .35s ease;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .mountain-sway {
+        animation: mountain-drift 18s ease-in-out infinite alternate;
+      }
+
+      .mountain-layer[data-depth="1"] .mountain-sway {
+        animation-duration: 24s;
+        animation-direction: alternate;
+      }
+
+      .mountain-layer[data-depth="2"] .mountain-sway {
+        animation-duration: 20s;
+        animation-direction: alternate-reverse;
+      }
+
+      .mountain-layer[data-depth="3"] .mountain-sway {
+        animation-duration: 16s;
+        animation-direction: alternate;
+      }
+
+      .mountain-layer[data-depth="4"] .mountain-sway {
+        animation-duration: 13s;
+        animation-direction: alternate-reverse;
+      }
+
+      /* Textos del cielo */
+      .sky-copy {
+        position: absolute;
+        z-index: 8;
+        top: clamp(24px, 5vh, 52px);
+        left: 50%;
+        width: min(1120px, calc(100% - 40px));
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      .sky-copy h1 {
+        margin: 0 0 9px;
+        font-size: clamp(46px, 7vw, 78px);
+        line-height: .98;
+        letter-spacing: -.06em;
+      }
+
+      .sky-copy h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+
+      .intro {
+        max-width: 570px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(13px, 1.35vw, 15px);
+        line-height: 1.65;
+      }
+
+      .edition {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .edition b {
+        padding-inline: 7px;
+        color: var(--accent);
+      }
+
+      /* Marcadores de proyectos */
+      .peak {
+        position: absolute;
+        z-index: 9;
+        transform: translate(-50%, -50%);
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        text-decoration: none;
+        color: #38291e;
+      }
+
+      .pin {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #fffaf0;
+        border-radius: 50%;
+        background: var(--glass);
+        color: #71391f;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 4px 16px #2b1d1233;
+        transition: .2s;
+      }
+
+      .peak-label {
+        max-width: 170px;
+        padding: 5px 9px;
+        border-radius: 2px;
+        background: #faf5ebf5;
+        font-size: 9px;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+        box-shadow: 0 3px 12px #2b1d121f;
+      }
+
+      .peak:hover .pin,
+      .peak:focus-visible .pin {
+        transform: scale(1.13);
+        background: var(--accent);
+        color: white;
+      }
+
+      .peak:hover .peak-label,
+      .peak:focus-visible .peak-label {
+        background: #71391f;
+        color: white;
+      }
+
+      .peak:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      .p1 { left: 18%; top: 64.34%; }
+      .p2 { left: 39.33%; top: 60.79%; }
+      .p3 { left: 60.67%; top: 63.82%; }
+      .p4 { left: 82%; top: 67.76%; }
+
+      @keyframes drift {
+        to {
+          transform: translateX(.5%);
+        }
+      }
+
+      @keyframes mountain-drift {
+        0% {
+          transform: translateX(10px);
+        }
+        100% {
+          transform: translateX(-10px);
+        }
+      }
+
+      /* Tablet y móvil */
+      @media (max-width: 760px) {
+        :root {
+          --header-h: 66px;
+        }
+
+        .shell {
+          width: calc(100% - 24px);
+        }
+
+        .brand {
+          font-size: 11px;
+          gap: 7px;
+        }
+
+        .brand img {
+          width: 31px;
+          height: 31px;
+        }
+
+        .brand-secondary {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .nav {
+          display: none;
+          position: fixed;
+          top: var(--header-h);
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          background: var(--glass);
+          border-bottom: 1px solid var(--line);
+          padding: 8px 16px 14px;
+          backdrop-filter: blur(14px);
+          box-shadow: 0 12px 24px rgba(36, 30, 26, .12);
+        }
+
+        .nav.open {
+          display: flex;
+        }
+
+        .nav a {
+          padding: 11px 4px;
+          border-bottom: 1px solid var(--line);
+          font-size: 13px;
+        }
+
+        .nav a:last-child {
+          border-bottom: none;
+        }
+
+        .theme-toggle {
+          padding: 7px 10px;
+          font-size: 10px;
+        }
+
+        .landscape {
+          height: calc(100svh - var(--header-h));
+          min-height: 440px;
+        }
+
+        .sky-copy {
+          top: 22px;
+          width: calc(100% - 32px);
+        }
+
+        .sky-copy h1 {
+          font-size: clamp(38px, 11vw, 56px);
+        }
+
+        .intro {
+          max-width: 420px;
+          font-size: 13px;
+        }
+
+        .edition {
+          margin-top: 13px;
+          font-size: 8px;
+        }
+
+        .pin {
+          width: 32px;
+          height: 32px;
+          font-size: 10px;
+        }
+
+        .peak-label {
+          max-width: 78px;
+          padding: 4px 5px;
+          font-size: 7.5px;
+          line-height: 1.2;
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .shell {
+          width: calc(100% - 16px);
+        }
+
+        .theme-toggle,
+        .menu-toggle {
+          padding: 6px 8px;
+          font-size: 9px;
+        }
+
+        .brand img {
+          width: 27px;
+          height: 27px;
+        }
+
+        .sky-copy {
+          width: calc(100% - 28px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href="index.html" aria-label="G. C. Rotondo, inicio">
-          <img src="logo_gio.png" alt="">
+          <img src="logo_gio.png" alt="" onerror="this.style.display='none'">
           <span>G. C. ROTONDO <span class="brand-secondary">/ PORTFOLIO</span></span>
         </a>
-        <nav class="nav" aria-label="Navegación principal">
-          <a href="index.html" aria-current="page">Inicio</a>
-          <a href="proyectos.html">Proyectos</a>
-          <a href="sobre-mi.html">Sobre mí</a>
-          <a href="contacto.html">Contacto</a>
+        <div class="header-controls">
+          <nav class="nav" id="main-nav" aria-label="Navegación principal">
+            <a href="index.html" aria-current="page">Inicio</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="sobre-mi.html">Sobre mí</a>
+            <a href="contacto.html">Contacto</a>
+          </nav>
           <button class="theme-toggle" type="button" aria-pressed="false">◒ <span>Mañana crema</span></button>
-        </nav>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+        </div>
       </div>
     </header>
     <main>
       <section class="landscape" id="landscape" aria-label="Atlas interactivo de proyectos">
         <div class="sky-copy">
           <p class="eyebrow">Atlas de tierras de papel</p>
-          <h1>G. C. <em>Rotondo</em>
-          </h1>
+          <h1>G. C. <em>Rotondo</em></h1>
           <p class="intro">Soy Giovanna Constanza Rotondo, autora de <i>De Primavera a Verano</i>.</p>
           <p class="edition">¡Bienvenidos!<b>—</b> Edición 01</p>
         </div>
-        <svg class="landscape-svg" viewBox="0 0 1440 760" preserveAspectRatio="none" role="img" aria-label="Cordillera ilustrada con cuatro cumbres, cada una enlazada a un proyecto"><defs><linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky-top,#f6f1e7)"/><stop offset=".58" stop-color="var(--sky-mid,#efe3d0)"/><stop offset="1" stop-color="var(--sky-bot,#e5d3b8)"/></linearGradient><linearGradient id="ridge1" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--m1-light,#dfc3a5)"/><stop offset=".55" stop-color="var(--m1-mid,#c7a482)"/><stop offset="1" stop-color="var(--m1-shadow,#a27e5e)"/></linearGradient><linearGradient id="ridge2" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--m2-light,#d4ae87)"/><stop offset=".55" stop-color="var(--m2-mid,#b38860)"/><stop offset="1" stop-color="var(--m2-shadow,#8b6442)"/></linearGradient><linearGradient id="ridge3" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--m3-light,#c8966b)"/><stop offset=".55" stop-color="var(--m3-mid,#a36e46)"/><stop offset="1" stop-color="var(--m3-shadow,#7a4d2d)"/></linearGradient><linearGradient id="ridge4" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="var(--m4-light,#b37b54)"/><stop offset=".55" stop-color="var(--m4-mid,#8c5837)"/><stop offset="1" stop-color="var(--m4-shadow,#633b22)"/></linearGradient><filter id="sun-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="24"/></filter></defs><rect class="sky-fill" width="1440" height="760"/><g id="sun" transform="translate(1230 155)"><circle class="sun-halo" cx="0" cy="0" r="100"/><circle class="sun-core" cx="0" cy="0" r="39"/></g><g class="clouds"><g transform="translate(75 220)"><ellipse class="cloud-shadow cloud" cx="0" cy="12" rx="68" ry="17"/><ellipse class="cloud-body cloud" cx="-18" cy="0" rx="34" ry="18"/><ellipse class="cloud-body cloud" cx="15" cy="-7" rx="39" ry="24"/><ellipse class="cloud-body cloud" cx="48" cy="3" rx="28" ry="16"/></g><g transform="translate(815 205) scale(.72)"><ellipse class="cloud-shadow cloud" cx="0" cy="12" rx="68" ry="17"/><ellipse class="cloud-body cloud" cx="-18" cy="0" rx="34" ry="18"/><ellipse class="cloud-body cloud" cx="15" cy="-7" rx="39" ry="24"/><ellipse class="cloud-body cloud" cx="48" cy="3" rx="28" ry="16"/></g></g><g class="mountain-layer" data-depth="1" transform="translate(0 85)"><path class="ridge-1" d="M0 425 126 316 200 356 349 182 493 384 610 270 713 369 863 204 1011 382 1158 245 1304 375 1440 282V760H0Z"/><path class="snow-light" d="m349 182 48 67-46-27-35 34 33-74Zm514 22 49 67-46-27-34 34 31-74Zm295 41 50 66-47-28-36 35 33-73Z"/></g><g class="mountain-layer" data-depth="2" transform="translate(0 85)"><path class="ridge-2" d="M0 493 153 363 274 442 426 274 558 412 704 254 838 417 989 289 1132 416 1294 291 1440 425V760H0Z"/><path class="facet-light" d="m153 363 69 70-64-23-50 47 45-94Zm273-89 62 71-56-26-50 45 44-90Zm278-20 62 75-58-29-49 44 45-90Zm285 35 65 77-61-29-48 46 44-94Zm305 2 65 69-62-26-49 43 46-86Z"/></g><g class="mountain-layer" data-depth="3" transform="translate(0 85)"><path class="ridge-3" d="M0 566 167 426 295 509 450 330 590 475 730 298 868 462 1015 335 1161 480 1312 356 1440 478V760H0Z"/><path class="facet-light" d="m167 426 72 77-66-22-52 47 46-102Zm283-96 63 75-58-27-48 44 43-92Zm280-32 65 76-61-27-48 44 44-93Zm285 37 66 73-63-25-47 44 44-92Zm297-19 64 68-62-25-46 43 44-86Z"/></g><g class="mountain-layer" data-depth="4" transform="translate(0 85)"><path class="ridge-4" d="M0 645 176 497 300 573 465 409 603 541 756 382 900 531 1054 400 1196 547 1340 435 1440 532V760H0Z"/><path class="facet-light" d="m176 497 75 70-68-18-53 44 46-96Zm289-88 60 68-55-22-46 42 41-88Zm291-27 68 70-64-23-47 43 43-90Zm298 18 70 68-66-21-49 44 45-91Zm286 35 57 54-58-17-38 34 40-71Z"/></g><g aria-hidden="true"><path class="pine" d="m75 659 16-43 16 43H96v23h-10v-23Zm37 18 12-33 12 33h-8v19h-8v-19Zm1190-95 20-54 20 54h-13v28h-14v-28Zm40 31 13-38 13 38h-9v19h-8v-19Zm-1110 52 15-41 15 41h-10v22h-10v-22Z"/></g></svg><a class="peak p1" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano"><span class="pin">01</span><span class="peak-label">De Primavera a Verano</span></a><a class="peak p2" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto"><span class="pin">02</span><span class="peak-label">Cuento corto</span></a><a class="peak p3" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta"><span class="pin">03</span><span class="peak-label">Novela corta</span></a><a class="peak p4" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga"><span class="pin">04</span><span class="peak-label">Novela larga</span></a></section></main><script>(()=>{const key='gcrotondo-theme',body=document.body,button=document.querySelector('.theme-toggle'),label=button.querySelector('span'),stage=document.getElementById('landscape'),sun=document.getElementById('sun'),layers=[...stage.querySelectorAll('.mountain-layer')];function roundSun(){const r=stage.getBoundingClientRect();sun.setAttribute('transform',`translate(1230 155) scale(${1440*r.height/(760*r.width)} 1)`)}function setTheme(sunset){body.classList.toggle('sunset-mode',sunset);button.setAttribute('aria-pressed',String(sunset));label.textContent=sunset?'Tarde cobriza':'Mañana crema'}setTheme(localStorage.getItem(key)==='sunset');roundSun();new ResizeObserver(roundSun).observe(stage);button.addEventListener('click',()=>{const sunset=!body.classList.contains('sunset-mode');localStorage.setItem(key,sunset?'sunset':'morning');setTheme(sunset)});if(!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',event=>{const r=stage.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;layers.forEach((layer,index)=>layer.style.transform=`translate(${-x*(index+1)*9}px,${-y*(index+1)*1.1}px)`)});stage.addEventListener('pointerleave',()=>layers.forEach(layer=>layer.style.transform=''))}})();</script>
+        <svg class="landscape-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cordillera ilustrada con cuatro cumbres, cada una enlazada a un proyecto">
+          <defs>
+            <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--sky-top,#f6f1e7)" />
+              <stop offset=".58" stop-color="var(--sky-mid,#efe3d0)" />
+              <stop offset="1" stop-color="var(--sky-bot,#e5d3b8)" />
+            </linearGradient>
+            <linearGradient id="ridge1" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="var(--m1-light,#dfc3a5)" />
+              <stop offset=".55" stop-color="var(--m1-mid,#c7a482)" />
+              <stop offset="1" stop-color="var(--m1-shadow,#a27e5e)" />
+            </linearGradient>
+            <linearGradient id="ridge2" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="var(--m2-light,#d4ae87)" />
+              <stop offset=".55" stop-color="var(--m2-mid,#b38860)" />
+              <stop offset="1" stop-color="var(--m2-shadow,#8b6442)" />
+            </linearGradient>
+            <linearGradient id="ridge3" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="var(--m3-light,#c8966b)" />
+              <stop offset=".55" stop-color="var(--m3-mid,#a36e46)" />
+              <stop offset="1" stop-color="var(--m3-shadow,#7a4d2d)" />
+            </linearGradient>
+            <linearGradient id="ridge4" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="var(--m4-light,#b37b54)" />
+              <stop offset=".55" stop-color="var(--m4-mid,#8c5837)" />
+              <stop offset="1" stop-color="var(--m4-shadow,#633b22)" />
+            </linearGradient>
+            <filter id="sun-blur" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="24" />
+            </filter>
+          </defs>
+          <rect class="sky-fill" x="-600" y="-600" width="2640" height="1960" />
+          <g id="sun" transform="translate(1230 155)">
+            <circle class="sun-halo" cx="0" cy="0" r="100" />
+            <circle class="sun-core" cx="0" cy="0" r="39" />
+          </g>
+          <g class="clouds">
+            <g id="cloud-left" transform="translate(75 220)">
+              <ellipse class="cloud-shadow cloud" cx="0" cy="12" rx="68" ry="17" />
+              <ellipse class="cloud-body cloud" cx="-18" cy="0" rx="34" ry="18" />
+              <ellipse class="cloud-body cloud" cx="15" cy="-7" rx="39" ry="24" />
+              <ellipse class="cloud-body cloud" cx="48" cy="3" rx="28" ry="16" />
+            </g>
+            <g transform="translate(815 205) scale(.72)">
+              <ellipse class="cloud-shadow cloud" cx="0" cy="12" rx="68" ry="17" />
+              <ellipse class="cloud-body cloud" cx="-18" cy="0" rx="34" ry="18" />
+              <ellipse class="cloud-body cloud" cx="15" cy="-7" rx="39" ry="24" />
+              <ellipse class="cloud-body cloud" cx="48" cy="3" rx="28" ry="16" />
+            </g>
+          </g>
+          <g class="mountain-layer" data-depth="1" transform="translate(0 120)">
+            <g class="mountain-sway">
+              <path class="ridge-1" d="M-400 540 L0 425 126 316 200 356 349 182 493 384 610 270 713 369 863 204 1011 382 1158 245 1304 375 1440 282 L1840 460 V760 H-400 Z" />
+              <path class="snow-light" d="m349 182 48 67-46-27-35 34 33-74Zm514 22 49 67-46-27-34 34 31-74Zm295 41 50 66-47-28-36 35 33-73Z" />
+            </g>
+          </g>
+          <g class="mountain-layer" data-depth="2" transform="translate(0 120)">
+            <g class="mountain-sway">
+              <path class="ridge-2" d="M-400 610 L0 493 153 363 274 442 426 274 558 412 704 254 838 417 989 289 1132 416 1294 291 1440 425 L1840 560 V760 H-400 Z" />
+              <path class="facet-light" d="m153 363 69 70-64-23-50 47 45-94Zm273-89 62 71-56-26-50 45 44-90Zm278-20 62 75-58-29-49 44 45-90Zm285 35 65 77-61-29-48 46 44-94Zm305 2 65 69-62-26-49 43 46-86Z" />
+            </g>
+          </g>
+          <g class="mountain-layer" data-depth="3" transform="translate(0 120)">
+            <g class="mountain-sway">
+              <path class="ridge-3" d="M-400 680 L0 566 167 426 295 509 450 330 590 475 730 298 868 462 1015 335 1161 480 1312 356 1440 478 L1840 610 V760 H-400 Z" />
+              <path class="facet-light" d="m167 426 72 77-66-22-52 47 46-102Zm283-96 63 75-58-27-48 44 43-92Zm280-32 65 76-61-27-48 44 44-93Zm285 37 66 73-63-25-47 44 44-92Zm297-19 64 68-62-25-46 43 44-86Z" />
+            </g>
+          </g>
+          <g class="mountain-layer" data-depth="4" transform="translate(0 120)">
+            <g class="mountain-sway">
+              <path class="ridge-4" d="M-400 720 L0 645 176 497 300 573 465 409 603 541 756 382 900 531 1054 400 1196 547 1340 435 1440 532 L1840 660 V760 H-400 Z" />
+              <path class="facet-light" d="m176 497 75 70-68-18-53 44 46-96Zm289-88 60 68-55-22-46 42 41-88Zm291-27 68 70-64-23-47 43 43-90Zm298 18 70 68-66-21-49 44 45-91Zm286 35 57 54-58-17-38 34 40-71Z" />
+            </g>
+          </g>
+          <g class="pines-layer" aria-hidden="true">
+            <path class="pine" d="m42 632 14-38 14 38H61v20h-9v-20Zm33-27 16-43 16 43H96v23h-10v-23Zm37 18 12-33 12 33h-8v19h-8v-19Zm74 22 14-37 14 37h-9v20h-10v-20Zm46-34 15-41 15 41h-10v22h-10v-22Zm285 24 13-35 13 35h-9v19h-8v-19Zm38 15 11-29 11 29h-7v16h-8v-16Zm315-20 15-40 15 40h-10v21h-10v-21Zm36 18 12-31 12 31h-8v17h-8v-17Zm326-114 20-54 20 54h-13v28h-14v-28Zm40 31 13-38 13 38h-9v19h-8v-19Zm36-16 15-42 15 42h-10v22h-10v-22Z" />
+          </g>
+        </svg>
+        <a class="peak p1" href="proyectos/de-primavera-a-verano.html" aria-label="Abrir De Primavera a Verano"><span class="pin">01</span><span class="peak-label">De Primavera a Verano</span></a>
+        <a class="peak p2" href="proyectos/cuento-corto.html" aria-label="Abrir Cuento corto"><span class="pin">02</span><span class="peak-label">Cuento corto</span></a>
+        <a class="peak p3" href="proyectos/novela-corta.html" aria-label="Abrir Novela corta"><span class="pin">03</span><span class="peak-label">Novela corta</span></a>
+        <a class="peak p4" href="proyectos/novela-larga.html" aria-label="Abrir Novela larga"><span class="pin">04</span><span class="peak-label">Novela larga</span></a>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const key = 'gcrotondo-theme';
+        const body = document.body;
+        const button = document.querySelector('.theme-toggle');
+        const label = button.querySelector('span');
+        const menuBtn = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('main-nav');
+        const stage = document.getElementById('landscape');
+        const sun = document.getElementById('sun');
+        const cloudLeft = document.getElementById('cloud-left');
+        const pinesLayer = stage.querySelector('.pines-layer');
+        const layers = [...stage.querySelectorAll('.mountain-layer')];
+        const peaks = [...stage.querySelectorAll('.peak')];
+
+        const basePeakCoords = [
+          { x: 259.2, y: 489 },
+          { x: 566.4, y: 462 },
+          { x: 873.6, y: 485 },
+          { x: 1180.8, y: 515 }
+        ];
+
+        function syncLayout() {
+          const r = stage.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+
+          const scale = Math.max(r.width / 1440, r.height / 760);
+          const offsetX = (r.width - 1440 * scale) / 2;
+          const offsetY = r.height - 760 * scale;
+
+          // Calcula el borde inferior del bloque de texto ("Edición 01") para que la cordillera comience justo debajo
+          const skyCopy = stage.querySelector('.sky-copy');
+          const copyBottomScreen = skyCopy ? skyCopy.getBoundingClientRect().bottom - r.top + 16 : 235;
+          const copyBottomSvg = (copyBottomScreen - offsetY) / scale;
+          const highestPeakSvgY = 182;
+          const mountainOffsetY = Math.max(36, Math.min(120, copyBottomSvg - highestPeakSvgY));
+          const deltaY = mountainOffsetY - 85;
+
+          const sunScreenX = r.width - Math.max(58, r.width * .13);
+          const sunScreenY = Math.max(76, r.height * .2);
+          const sunSvgX = (sunScreenX - offsetX) / scale;
+          const sunSvgY = (sunScreenY - offsetY) / scale;
+          sun.setAttribute('transform', `translate(${sunSvgX.toFixed(1)} ${sunSvgY.toFixed(1)})`);
+
+          const cloudScreenX = Math.max(46, offsetX + 75 * scale);
+          const cloudSvgX = (cloudScreenX - offsetX) / scale;
+          cloudLeft.setAttribute('transform', `translate(${cloudSvgX.toFixed(1)} 220)`);
+
+          if (pinesLayer) {
+            pinesLayer.setAttribute('transform', `translate(0 ${(mountainOffsetY - 68).toFixed(1)})`);
+          }
+
+          const safeMargin = r.width <= 400 ? 42 : r.width <= 760 ? 48 : 95;
+          const minX = safeMargin;
+          const maxX = r.width - safeMargin;
+          const rawXs = basePeakCoords.map(pt => pt.x * scale + offsetX);
+          const rawSpan = rawXs[3] - rawXs[0];
+          const availSpan = Math.max(120, maxX - minX);
+          const spreadFactor = rawSpan > availSpan ? availSpan / rawSpan : 1;
+          const centerScreenX = r.width / 2;
+
+          peaks.forEach((peakEl, i) => {
+            const targetScreenX = centerScreenX + (rawXs[i] - centerScreenX) * spreadFactor;
+            const targetScreenY = (basePeakCoords[i].y + deltaY) * scale + offsetY;
+            peakEl.style.left = `${targetScreenX.toFixed(1)}px`;
+            peakEl.style.top = `${targetScreenY.toFixed(1)}px`;
+
+            const shiftSvgX = (targetScreenX - rawXs[i]) / scale;
+            layers[i].setAttribute('transform', `translate(${shiftSvgX.toFixed(1)} ${mountainOffsetY})`);
+          });
+        }
+
+        function setTheme(sunset) {
+          body.classList.toggle('sunset-mode', sunset);
+          button.setAttribute('aria-pressed', String(sunset));
+          label.textContent = sunset ? 'Tarde cobriza' : 'Mañana crema';
+        }
+
+        setTheme(localStorage.getItem(key) === 'sunset');
+        syncLayout();
+        new ResizeObserver(syncLayout).observe(stage);
+
+        button.addEventListener('click', () => {
+          const sunset = !body.classList.contains('sunset-mode');
+          localStorage.setItem(key, sunset ? 'sunset' : 'morning');
+          setTheme(sunset);
+        });
+
+        if (menuBtn && nav) {
+          menuBtn.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          nav.querySelectorAll('a').forEach(link =>
+            link.addEventListener('click', () => {
+              nav.classList.remove('open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            })
+          );
+        }
+
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          stage.addEventListener('pointermove', event => {
+            const r = stage.getBoundingClientRect();
+            const x = (event.clientX - r.left) / r.width - .5;
+            const y = (event.clientY - r.top) / r.height - .5;
+            layers.forEach((layer, index) => {
+              layer.style.transform = `translate(${-x * (index + 1) * 9}px, ${-y * (index + 1) * 1.1}px)`;
+            });
+          });
+          stage.addEventListener('pointerleave', () => {
+            layers.forEach(layer => {
+              layer.style.transform = '';
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
